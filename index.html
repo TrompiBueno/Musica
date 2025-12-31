@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Top 100 Canciones</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #0f0f0f;
+    color: #f0f0f0;
+    padding: 20px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    columns: 2;
+  }
+  li {
+    padding: 4px 0;
+  }
+  .macarena {
+    color: #ff4040;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<ul id="lista"></ul>
+
+<script>
+const canciones = [
+  "Bohemian Rhapsody – Queen",
+  "Billie Jean – Michael Jackson",
+  "Imagine – John Lennon",
+  "Smells Like Teen Spirit – Nirvana",
+  "Hotel California – Eagles",
+  "Hey Jude – The Beatles",
+  "Like a Rolling Stone – Bob Dylan",
+  "I Will Always Love You – Whitney Houston",
+  "Sweet Child O' Mine – Guns N' Roses",
+  "Thriller – Michael Jackson",
+  "Rolling in the Deep – Adele",
+  "Shape of You – Ed Sheeran",
+  "Wonderwall – Oasis",
+  "Uptown Funk – Bruno Mars",
+  "Let It Be – The Beatles",
+  "Purple Rain – Prince",
+  "Yesterday – The Beatles",
+  "Stairway to Heaven – Led Zeppelin",
+  "Hallelujah – Leonard Cohen",
+  "Poker Face – Lady Gaga",
+  "Blinding Lights – The Weeknd",
+  "Lose Yourself – Eminem",
+  "Viva La Vida – Coldplay",
+  "Despacito – Luis Fonsi",
+  "Beat It – Michael Jackson",
+  "Someone Like You – Adele",
+  "Take On Me – a-ha",
+  "Africa – Toto",
+  "Nothing Else Matters – Metallica",
+  "Bad Guy – Billie Eilish",
+  "Eye of the Tiger – Survivor",
+  "Radioactive – Imagine Dragons",
+  "Time – Pink Floyd",
+  "Every Breath You Take – The Police",
+  "Stayin’ Alive – Bee Gees",
+  "Shallow – Lady Gaga & Bradley Cooper",
+  "Sultans of Swing – Dire Straits",
+  "Firework – Katy Perry",
+  "With or Without You – U2",
+  "Creep – Radiohead",
+  "Don't Stop Believin' – Journey",
+  "All of Me – John Legend",
+  "Clocks – Coldplay",
+  "Smooth – Santana",
+  "We Will Rock You – Queen",
+  "Sorry – Justin Bieber",
+  "Take Me to Church – Hozier",
+  "No Woman No Cry – Bob Marley",
+  "Seven Nation Army – The White Stripes",
+  "Toxic – Britney Spears",
+  "Born This Way – Lady Gaga",
+  "Paint It Black – The Rolling Stones",
+  "Fix You – Coldplay",
+  "Hips Don't Lie – Shakira",
+  "Back in Black – AC/DC",
+  "Halo – Beyoncé",
+  "Livin' on a Prayer – Bon Jovi",
+  "Call Me Maybe – Carly Rae Jepsen",
+  "Dream On – Aerosmith",
+  "Bad Romance – Lady Gaga",
+  "Watermelon Sugar – Harry Styles",
+  "Chandelier – Sia",
+  "Under Pressure – Queen & Bowie",
+  "Blowin’ in the Wind – Bob Dylan",
+  "Counting Stars – OneRepublic",
+  "Enter Sandman – Metallica",
+  "Royals – Lorde",
+  "Sweet Caroline – Neil Diamond",
+  "Man in the Mirror – Michael Jackson",
+  "La Vida Bohème – Héroe",
+  "Thunderstruck – AC/DC",
+  "Zombie – The Cranberries",
+  "Hey Ya! – Outkast",
+  "Shake It Off – Taylor Swift",
+  "Californication – Red Hot Chili Peppers",
+  "My Heart Will Go On – Celine Dion",
+  "All Star – Smash Mouth",
+  "Believer – Imagine Dragons",
+  "November Rain – Guns N' Roses",
+  "Thinking Out Loud – Ed Sheeran",
+  "I Want to Break Free – Queen",
+  "Don't Speak – No Doubt",
+  "Careless Whisper – George Michael",
+  "Perfect – Ed Sheeran",
+  "Old Town Road – Lil Nas X",
+  "Numb – Linkin Park",
+  "Can't Stop – Red Hot Chili Peppers",
+  "Mr. Brightside – The Killers",
+  "Stay – Rihanna",
+  "Angels – Robbie Williams",
+  "Dance Monkey – Tones and I"
+];
+
+const lista = document.getElementById("lista");
+let macarenaActual = null;
+
+// Crear lista
+canciones.forEach((cancion, i) => {
+  const li = document.createElement("li");
+  li.id = "c" + (i + 1);
+  li.textContent = (i + 1) + ". " + cancion;
+  lista.appendChild(li);
+});
+
+function cambiarAMacarena(num) {
+  if (macarenaActual !== null) {
+    const liOld = document.getElementById("c" + macarenaActual);
+    liOld.textContent = macarenaActual + ". " + canciones[macarenaActual - 1];
+    liOld.classList.remove("macarena");
+  }
+
+  const liNew = document.getElementById("c" + num);
+  liNew.textContent = num + ". La Macarena – Los del Río";
+  liNew.classList.add("macarena");
+  macarenaActual = num;
+}
+
+// Voz
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SpeechRecognition) {
+  const r = new SpeechRecognition();
+  r.lang = "es-ES";
+  r.continuous = true;
+
+  r.onresult = e => {
+    const texto = e.results[e.results.length - 1][0].transcript.toLowerCase();
+    const match = texto.match(/elegid[oa]\s+(\d+)/);
+    if (match) {
+      const n = parseInt(match[1]);
+      if (n >= 1 && n <= 100) cambiarAMacarena(n);
+    }
+  };
+
+  r.start();
+}
+</script>
+
+</body>
+</html>
